@@ -64,7 +64,8 @@ under your game's folder.
 
 ## Branches and pull requests
 
-- Branch from `main`: `feature/<short-name>` or `fix/<short-name>`.
+- Branch from `main`: `feature/<short-name>` or `fix/<short-name>`. (The maintainer commits straight to `main`
+  without pull requests; see `CLAUDE.md`.)
 - One plain-line commit message per change, saying what changed.
 - Fill in the PR template; tick the docs box honestly. CI runs `npm run docs-check`.
 - Keep PRs to one game or one shell change where you can.

@@ -17,8 +17,17 @@ the **shell** (`shell/`); a game only draws itself and reacts to usage.
 2. **Usage is the only input.** Progress comes from `UsageEvent`s (`shell/src/events.ts`) and nothing else: no
    cheat, feed, test or "add tokens" buttons, keys, menu items or hidden shortcuts, not even for debugging. Tests
    feed a game by writing a real transcript line (`k.transcript()` in the smoke test).
+   *Why (decided 2026-11-27):* these are idle games for people who work with AI agents; hand-fed progress (feeding
+   tokens, marking a task done, injecting energy) defeats the point. Test and feed hooks exist inside tests only,
+   never in a game's UI or settings. The same decision keeps the top bar slim: most controls live on the Settings
+   page ([docs/presentation.md](docs/presentation.md)).
 3. **Every game uses the shell.** A corner orb first, pop out on demand ([docs/presentation.md](docs/presentation.md)). A
    game never creates its own windows, tray, settings file or feed, and never changes the shell's behaviour for itself.
+   *Why (decided 2026-11-27):* one consistent, calm way for every idle game to sit on a Mac. The first design was a
+   notch island (the game in the MacBook notch, or a menu-bar pill on a Mac without one; hover peeks, click expands,
+   Pop out gives a floating window, and it docks back); it became the corner orb, card and window of
+   [docs/presentation.md](docs/presentation.md), which keeps the same pop out and dock back. The Ant Farm, Ink Tower
+   Defense and the creature pet (`creatures/`, once it is a game) all plug into this one shell, never a bespoke window.
    Catalog (third-party) games are `"kind": "web"`: sandboxed pages with no main-process code
    ([docs/catalog.md](docs/catalog.md)); keep the sandbox, the CSP and `window.tokenGame` that narrow.
 4. **One instance, cheap when collapsed.** One app per game (the shell holds the single-instance lock), one game
@@ -98,7 +107,10 @@ catalog and a test registry), `npm run build` (`dist/tokengames.js`, `dist/token
 
 ## Conventions
 
-- Branches `feature/<short-name>` or `fix/<short-name>`; pull requests use `.github/pull_request_template.md`.
+- Maintainer work (decided 2026-11-27): commits go straight to `main`, no pull requests: `git pull --rebase origin
+  main`, then `git push origin HEAD:main`. Why: a small project with one maintainer, and merging pull requests by
+  hand was extra friction. Contributors from a fork use branches `feature/<short-name>` or `fix/<short-name>` and a
+  pull request with `.github/pull_request_template.md` ([CONTRIBUTING.md](CONTRIBUTING.md)).
 - Commit messages: one plain line saying what changed for the player or contributor.
 - Code: TypeScript, strict; small pure modules with tests; comments say why, in plain words.
 - Env vars the shell reads: `TG_SMOKE`, `TG_SMOKE_MODE`, `TG_USER_DATA` (a temp profile), `TG_CLAUDE_DIR` (transcripts),
